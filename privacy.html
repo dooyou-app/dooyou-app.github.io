@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="th" id="top" class="top">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>นโยบายความเป็นส่วนตัว DooYou</title>
+<meta name="description" content="ข้อมูลที่ DooYou เก็บ สิทธิ์ที่ขอ และข้อตกลงความปลอดภัยในการขับขี่">
+<meta name="theme-color" content="#111113">
+<link rel="alternate" hreflang="th" href="privacy.html">
+<link rel="alternate" hreflang="en" href="en/privacy.html">
+<link rel="alternate" hreflang="ja" href="ja/privacy.html">
+<link rel="alternate" hreflang="zh-Hans" href="zh/privacy.html">
+<link rel="alternate" hreflang="ko" href="ko/privacy.html">
+<script>try{const d={en:"en",ja:"ja","zh-Hans":"zh",ko:"ko"}[localStorage.getItem("dooyou-lang")];d&&location.replace(d+"/privacy.html"+location.hash)}catch{}</script>
+<link rel="icon" type="image/svg+xml" href="logo/favicon.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+<script src="slide.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<header class="bar"><a class="logo" href="index.html"><img src="logo/dooyou-wordmark-on-dark.svg" width="104" height="24" alt="DooYou"></a>
+<nav aria-label="เมนูหลัก"><a href="index.html">หน้าแรก</a><a href="support.html">สนับสนุน</a></nav>
+<button class="lang-btn" popovertarget="lang" aria-label="ภาษา: ไทย">ไทย<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div id="lang" popover><a href="privacy.html" lang="th" hreflang="th" aria-current="true">ไทย</a><a href="en/privacy.html" lang="en" hreflang="en">English</a><a href="ja/privacy.html" lang="ja" hreflang="ja">日本語</a><a href="zh/privacy.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="ko/privacy.html" lang="ko" hreflang="ko">한국어</a></div>
+<button class="menu-btn" popovertarget="menu" aria-label="เปิดเมนู"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+<div id="menu" popover><a href="index.html">หน้าแรก</a><a href="support.html">สนับสนุน</a></div></header>
+<main id="main"><article class="doc in"><h1><span class="ph">นโยบายความเป็นส่วนตัว</span><span class="ph">และข้อตกลงความปลอดภัย</span></h1>
+  <p>อัปเดตล่าสุด: 24 ธันวาคม 2569</p>
+
+  <h2>1. การจัดเก็บข้อมูลในเครื่อง</h2>
+  <p>DooYou ทำงานบน<span class="nb">มือถือ</span>ของคุณโดยตรง ไม่ต้องสมัครบัญชี และไม่ส่งประวัติการดูคลิป ทางลัด หรือค่า EQ ออกไปยังเซิร์ฟเวอร์ภายนอก ยกเว้นรหัสวิดีโอตามข้อ 3 ข้อมูลทั้งหมดเก็บอยู่ในเครื่องและลบหรือสำรองเป็นไฟล์ JSON ได้จากหน้า<span class="nb">ตั้งค่า</span></p>
+
+  <h2>2. การใช้สิทธิ์ตำแหน่ง (Location Permission)</h2>
+  <p>แอปขอสิทธิ์ตำแหน่งเพื่ออ่านความเร็วในการเคลื่อนที่ของรถเท่านั้น เพื่อเปิดระบบซ่อนภาพอัตโนมัติ (Driver Safety Mode) เมื่อรถวิ่งเกินเกณฑ์ที่กำหนด ข้อมูลความเร็วและพิกัดถูกประมวลผลภายในเครื่องแบบเรียลไทม์และไม่ถูกบันทึกหรือส่งออกนอกเครื่อง</p>
+
+  <h2>3. เว็บไซต์ภายนอกและ SponsorBlock</h2>
+  <p>เมื่อคุณเปิดเว็บไซต์ภายนอก (เช่น YouTube, Viu, iQIYI) แอปจะบล็อกไม่ให้เว็บไซต์เข้าถึงพิกัด GPS กล้อง และไมโครโฟนของ<span class="nb">มือถือ</span> หากคุณเปิดใช้ SponsorBlock แอปจะส่งเฉพาะรหัสวิดีโอ YouTube ไปยัง API ของ SponsorBlock เพื่อดึงช่วงเวลาสปอนเซอร์ โดยไม่ส่งข้อมูลส่วนตัว</p>
+  <p>แอปโหลดภาพปกของคลิป YouTube ที่คุณดูค้างไว้หรือใส่ในคิว โดยขอภาพจากเซิร์ฟเวอร์ภาพของ YouTube (i.ytimg.com) ตามรหัสวิดีโอ YouTube จึงเห็นหมายเลข IP ของเครื่องและคลิปที่ขอภาพ ภาพที่โหลดแล้วเก็บในแคชของแอปไม่เกิน 60 ภาพ</p>
+  <p>แอปแสดงโลโก้ของบริการที่มีมาให้ (เช่น YouTube, Viu, iQIYI) โดยโหลดไอคอนจากเว็บไซต์ของแต่ละบริการเมื่อปุ่มลัดของบริการนั้นขึ้นบนหน้าจอ แม้คุณยังไม่ได้กดเปิด เว็บไซต์เหล่านั้นจึงเห็นหมายเลข IP ของเครื่อง แอปเก็บไอคอนไว้ในแคชและตรวจหาไอคอนใหม่ราวเดือนละครั้ง ส่วนทางลัดที่คุณเพิ่มเองไม่มีการโหลดไอคอน</p>
+  <p>เมื่อคุณกด “ตรวจ” ที่หัวข้ออัปเดตแอป แอปรุ่นที่โหลดจากเว็บนี้จะถามเลขเวอร์ชันล่าสุดจาก dooyou-app.github.io และโหลดไฟล์อัปเดตจากที่เดียวกันเมื่อคุณกดอัปเดต GitHub ซึ่งดูแลเซิร์ฟเวอร์ของเว็บจึงเห็นหมายเลข IP ของเครื่อง แอปไม่ตรวจอัปเดตเอง</p>
+
+  <h2>4. ความปลอดภัยในการขับขี่</h2>
+  <p>ผู้ขับขี่ต้องจอดรถให้สนิทในที่ปลอดภัยก่อนรับชมวิดีโอหรือโต้ตอบหน้าจอ และปฏิบัติตามกฎหมายจราจรอย่างเคร่งครัด</p>
+
+  <h2>5. การสนับสนุนผู้พัฒนา</h2>
+  <p>ปุ่มจ่ายเงินในหน้าสนับสนุนเปิดหน้าชำระเงินของ Stripe ข้อมูลบัตรและการจ่ายผ่าน<span class="nb">พร้อมเพย์</span>อยู่กับ Stripe เราไม่เห็นเลขบัตรเต็ม เห็นเฉพาะรายละเอียดรายการ เช่น อีเมลที่กรอก จำนวนเงิน และเวลา การสนับสนุนไม่ได้เชื่อมกับข้อมูลในแอป</p></article></main>
+<footer class="in"><span>DooYou ไม่มีส่วนเกี่ยวข้องกับ Google, Android Auto, <span class="nb">ผู้ผลิตรถยนต์</span> หรือเจ้าของบริการที่กล่าวถึง</span><a href="privacy.html">ความเป็นส่วนตัวและข้อตกลงความปลอดภัย</a></footer>
+<script src="site.js" defer></script>
+</body>
+</html>
