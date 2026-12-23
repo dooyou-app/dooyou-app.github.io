@@ -9,3 +9,4 @@ addEventListener("pagereveal", (e) => {
   if (step) e.viewTransition.types.add(step > 0 ? "forward" : "back");
   else e.viewTransition.skipTransition(); // same page in the other language
 });
+
