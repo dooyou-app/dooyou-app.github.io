@@ -461,6 +461,36 @@ footer a { color: var(--on-night); text-underline-offset: 3px; }
 .doc ol { list-style: decimal; }
 .doc strong { color: var(--ink); font-weight: 600; }
 
+/* Guides: one column to read, with the list of its parts beside it on wide screens */
+.book { display: grid; grid-template-columns: 236px minmax(0, 720px); gap: 72px; padding-block: 132px 96px; }
+.toc { position: sticky; top: 96px; align-self: start; font-size: 16px; line-height: 1.45; }
+.toc a { display: block; padding: 9px 0 9px 18px; border-left: 2px solid var(--line); color: var(--ink-2); text-decoration: none; transition: color 150ms var(--ease), border-color 150ms var(--ease); }
+.toc a:hover, .toc [aria-current] { border-color: #fff; color: #fff; }
+article.book h1 { font-size: min(9vw, clamp(34px, 4.4vw, 54px)); line-height: 1.26; }
+.book h2 { padding-top: 64px; font-size: 30px; line-height: 1.35; }
+.book section { scroll-margin-top: -8px; }
+.book p { margin-top: 12px; color: var(--read); }
+.book { --read: #b9b9be; }
+.book p b { color: #fff; font-weight: 600; }
+.book .lead { margin-top: 18px; color: #fff; font-size: 21px; line-height: 1.6; }
+.book .date { font-size: 15px; color: var(--ink-2); }
+.book a:not(.btn, .toc a) { text-underline-offset: 3px; }
+.book table { width: 100%; margin-top: 24px; border-collapse: collapse; text-align: left; line-height: 1.5; }
+.book th, .book td { padding: 14px 18px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-weight: 400; }
+.book thead th { border-color: #fff; font-size: 18px; font-weight: 600; }
+.book tbody th { width: 24%; color: var(--ink-2); }
+.book ol { margin-top: 20px; counter-reset: step; }
+.book ol li { position: relative; padding: 0 0 20px 52px; counter-increment: step; }
+.book ol li::before { content: counter(step); position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: var(--on-white); font-size: 16px; font-weight: 600; line-height: 1; }
+.book li b, .book dt { display: block; font-size: 18px; font-weight: 600; line-height: 1.6; }
+.book .say, .book dd { color: var(--read); }
+.book dl { margin-top: 20px; }
+.book dl div { padding: 16px 0; border-top: 1px solid var(--line); }
+.book code { padding: 2px 7px; border-radius: 6px; background: #28282a; color: #fff; font: 0.88em/1.6 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.book .cta { justify-content: flex-start; margin-top: 24px; }
+.more ul { margin-top: 14px; }
+.more li { padding: 4px 0; font-size: 18px; }
+
 .menu-btn { display: none; }
 #menu { position: fixed; inset: 60px 0 auto 0; width: 100%; margin: 0; padding: 4px 24px 20px; border: 0; background: var(--night); color: #fff; }
 #menu a { display: block; padding: 14px 0; font-size: 19px; text-decoration: none; border-top: 1px solid rgb(255 255 255 / 0.14); }
@@ -469,6 +499,8 @@ footer a { color: var(--on-night); text-underline-offset: 3px; }
   :root { --cabin: min(196vw, calc(60vw + 530px)); }
 }
 @media (max-width: 1000px) {
+  .book { grid-template-columns: minmax(0, 1fr); padding-block: 104px 64px; }
+  .toc { display: none; }
   .guide { grid-template-columns: 132px repeat(4, minmax(0, 1fr)); }
   .prog { gap: 10px; padding: 0 12px; }
   .prog i { width: 32px; height: 32px; font-size: 12px; }
@@ -536,6 +568,10 @@ footer a { color: var(--on-night); text-underline-offset: 3px; }
   .ask dl { columns: 1; }
   .coffee { grid-template-columns: minmax(0, 1fr); justify-items: start; }
   .support { padding-top: 112px; }
+  .book h2 { padding-top: 48px; font-size: 26px; }
+  .book .lead { font-size: 19px; }
+  .book th, .book td { padding: 12px 12px 12px 0; }
+  .book thead th { font-size: 16px; }
 }
 @media (max-width: 430px) {
   /* Fifteen bars leave no room for numbers above each one */

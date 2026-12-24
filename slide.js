@@ -3,8 +3,11 @@
 addEventListener("pagereveal", (e) => {
   if (!e.viewTransition) return;
   const from = window.navigation?.activation?.from?.url || document.referrer;
-  // Places from left to right: home, support, privacy
-  const place = (url) => ["support", "privacy"].indexOf(url.match(/\/(\w+)(\.html)?([?#].*)?$/)?.[1]);
+  // Places from left to right: home, the guides, support, privacy
+  const place = (url) => {
+    const name = url.match(/\/([\w-]+)(\.html)?([?#].*)?$/)?.[1];
+    return ["youtube-on-android-auto", "app-not-showing", "live-tv", "fermata-auto-alternative", "support", "privacy"].indexOf(name);
+  };
   const step = place(location.href) - place(from);
   if (step) e.viewTransition.types.add(step > 0 ? "forward" : "back");
   else e.viewTransition.skipTransition(); // same page in the other language

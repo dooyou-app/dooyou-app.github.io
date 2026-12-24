@@ -21,6 +21,11 @@
       box.checked = false; paint(); started(false);
       gate.showModal(); gate.scrollTop = 0;
     }));
+    // The guides link here with #download
+    if (location.hash === "#download") {
+      history.replaceState(null, "", location.pathname);
+      $(".cta a[download]").click();
+    }
     box.addEventListener("change", paint);
     get.addEventListener("click", (e) => {
       if (box.checked) { started(true); $(".done h2", gate).focus(); return; }
@@ -346,6 +351,17 @@ try {
 const atTop = () => document.documentElement.classList.toggle('top', scrollY < 12);
 addEventListener('scroll', atTop, { passive: true });
 atTop();
+
+// Guides: mark the part being read in the list beside the text
+{
+  const links = [...document.querySelectorAll('.toc a')], parts = links.map((a) => document.querySelector(a.hash));
+  const mark = () => {
+    const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    const now = end ? links.length - 1 : Math.max(0, parts.findLastIndex((x) => x.getBoundingClientRect().top < 160));
+    links.forEach((a, i) => i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  };
+  if (links.length) { addEventListener('scroll', mark, { passive: true }); mark(); }
+}
 
 // The scroll bar for a mouse (.rail in site.css). The page itself still scrolls by wheel, keys and touch as always
 {
