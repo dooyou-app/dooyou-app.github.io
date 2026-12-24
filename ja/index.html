@@ -3,18 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DooYou：Android Autoの画面で動画を見る</title>
-<meta name="description" content="停車中に、YouTube、Viu、iQIYI、WeTV、TrueID、AIS PLAYなどの動画サイトをAndroid Autoの画面で再生。走り出すと映像は隠れ、音声だけが続きます。15バンドEQ付き、無料。">
+<title>Android AutoでYouTubeを見る無料アプリ｜DooYou</title>
+<meta name="description" content="停車中にYouTubeやViu、iQIYIなどの動画サイトをAndroid Autoの画面で見られる無料アプリ。走り出すと映像は隠れ、音声だけが続きます。root化も会員登録も不要、15バンドEQ付き。">
 <meta name="theme-color" content="#111113">
-<link rel="alternate" hreflang="th" href="../index.html">
-<link rel="alternate" hreflang="en" href="../en/index.html">
-<link rel="alternate" hreflang="ja" href="index.html">
-<link rel="alternate" hreflang="zh-Hans" href="../zh/index.html">
-<link rel="alternate" hreflang="ko" href="../ko/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DooYou">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://dooyou-app.github.io/ja/">
+<meta property="og:title" content="Android AutoでYouTubeを見る無料アプリ｜DooYou">
+<meta property="og:description" content="停車中にYouTubeやViu、iQIYIなどの動画サイトをAndroid Autoの画面で見られる無料アプリ。走り出すと映像は隠れ、音声だけが続きます。root化も会員登録も不要、15バンドEQ付き。">
+<meta property="og:image" content="https://dooyou-app.github.io/img/share-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DooYouのロゴの目と「停めて観る、走って聴く」の文字">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dooyou-app.github.io/ja/">
+<link rel="alternate" hreflang="th" href="https://dooyou-app.github.io/">
+<link rel="alternate" hreflang="en" href="https://dooyou-app.github.io/en/">
+<link rel="alternate" hreflang="ja" href="https://dooyou-app.github.io/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://dooyou-app.github.io/zh/">
+<link rel="alternate" hreflang="ko" href="https://dooyou-app.github.io/ko/">
+<link rel="alternate" hreflang="x-default" href="https://dooyou-app.github.io/en/">
+<link rel="icon" type="image/png" sizes="512x512" href="../logo/dooyou-icon-512.png">
 <link rel="icon" type="image/svg+xml" href="../logo/favicon.svg">
+<link rel="apple-touch-icon" href="../logo/dooyou-icon-512.png">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../site.css">
 <script src="../slide.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://dooyou-app.github.io/#app","name":"DooYou","alternateName":"ดูยู","description":"停車中にYouTubeやViu、iQIYIなどの動画サイトをAndroid Autoの画面で見られる無料アプリ。走り出すと映像は隠れ、音声だけが続きます。root化も会員登録も不要、15バンドEQ付き。","url":"https://dooyou-app.github.io/ja/","image":"https://dooyou-app.github.io/logo/dooyou-icon-512.png","screenshot":"https://dooyou-app.github.io/img/home.webp","operatingSystem":"Android 8.0 or later","applicationCategory":"MultimediaApplication","inLanguage":["th","en","ja","zh-Hans","ko"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"THB"},"publisher":{"@type":"Organization","name":"DooYou","url":"https://dooyou-app.github.io/","logo":"https://dooyou-app.github.io/logo/dooyou-icon-512.png","email":"support.dooyou@gmail.com"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -85,8 +101,8 @@
 <dialog id="gate" aria-labelledby="gate-title"><div class="read"><div class="gate-top"><h2 id="gate-title">ダウンロードの前に</h2><button class="gate-x" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <ul><li><b>停車してから見る</b><p>動画の視聴や画面の操作は、安全な場所に完全に停車してから行い、交通法規を守ってください</p></li><li><b>運転者は画面を見ない</b><p>「同乗者です」のボタンは同乗者のためのものです。運転者は押さないでください</p></li><li><b>Google Playのファイルではありません</b><p>インストールの前に、ブラウザへの許可を求められます。Android 8以降で使えます</p></li></ul>
 <p class="small">DooYouはGoogle、Android Auto、自動車メーカー、ここに挙げたサービスとは関係ありません。<a href="privacy.html" target="_blank">プライバシーと利用規約</a>をお読みください</p>
-<label class="tick"><input type="checkbox" autocomplete="off">規約に同意し、運転中は画面を見ません</label><a class="btn solid get" download>APKをダウンロード</a></div>
-<div class="done" hidden><h2 tabindex="-1">ダウンロードを開始しました</h2><p>ダウンロードしたファイルを開いてインストールし、出発前に残り4つの手順を済ませてください</p><a class="btn solid how" href="#install">インストール方法</a><a class="again" download>始まらないときは、もう一度ダウンロード</a></div></dialog>
+<label class="tick"><input type="checkbox" autocomplete="off">規約に同意し、運転中は画面を見ません</label><a class="btn solid get" href="#install" download>APKをダウンロード</a></div>
+<div class="done" hidden><h2 tabindex="-1">ダウンロードを開始しました</h2><p>ダウンロードしたファイルを開いてインストールし、出発前に残り4つの手順を済ませてください</p><a class="btn solid how" href="#install">インストール方法</a><a class="again" href="#install" download>始まらないときは、もう一度ダウンロード</a></div></dialog>
 <script src="../site.js" defer></script>
 </body>
 </html>
