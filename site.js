@@ -346,3 +346,44 @@ try {
 const atTop = () => document.documentElement.classList.toggle('top', scrollY < 12);
 addEventListener('scroll', atTop, { passive: true });
 atTop();
+
+// The scroll bar for a mouse (.rail in site.css). The page itself still scrolls by wheel, keys and touch as always
+{
+  const root = document.documentElement, rail = document.createElement('div'), thumb = document.createElement('i');
+  rail.className = 'rail';
+  rail.setAttribute('aria-hidden', 'true');
+  rail.append(thumb);
+  document.body.append(rail);
+  let timer = 0, from = null; // from: where the drag began, as [pointer, page]
+  const far = () => root.scrollHeight - innerHeight;
+  const size = () => Math.max(48, rail.clientHeight * innerHeight / root.scrollHeight);
+  const free = () => rail.clientHeight - size();
+  const go = (top) => scrollTo({ top, behavior: 'instant' });
+  const draw = () => {
+    thumb.style.height = `${size()}px`;
+    thumb.style.transform = `translateY(${Math.min(1, Math.max(0, scrollY / far())) * free()}px)`;
+  };
+  const show = () => {
+    if (far() < 1) return rail.classList.remove('on');
+    draw();
+    rail.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (!from && !rail.matches(':hover')) rail.classList.remove('on'); }, 1100);
+  };
+  addEventListener('scroll', show, { passive: true });
+  addEventListener('pointermove', (e) => { if (innerWidth - e.clientX < 60) show(); }, { passive: true });
+  rail.addEventListener('pointerleave', show);
+  rail.addEventListener('pointerdown', (e) => {
+    if (e.button || far() < 1) return;
+    e.preventDefault();
+    rail.setPointerCapture(e.pointerId);
+    rail.classList.add('drag');
+    // A press beside the thumb brings it there first
+    if (e.target !== thumb) go((e.clientY - rail.offsetTop - size() / 2) / free() * far());
+    from = [e.clientY, scrollY];
+  });
+  rail.addEventListener('pointermove', (e) => { if (from) go(from[1] + (e.clientY - from[0]) / free() * far()); });
+  for (const end of ['pointerup', 'pointercancel']) rail.addEventListener(end, () => { from = null; rail.classList.remove('drag'); show(); });
+  // Also runs once at the start, and whenever pictures or the window change the length of the page
+  new ResizeObserver(show).observe(document.body);
+}

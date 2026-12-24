@@ -64,6 +64,27 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.45; }
 .btn.line { color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5); background: rgb(17 17 19 / 0.3); }
 .btn.line:hover { background: rgb(17 17 19 / 0.6); }
 
+/* Scroll bar with a mouse: it lies over the page, shows while the page moves or the pointer comes near the right edge,
+   and fades again (code at the end of site.js). Touch screens, high contrast and browsers without scripts keep their own */
+.rail { display: none; }
+@media (scripting: enabled) and (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+  /* Above the top bar, so its upper end can be dragged too */
+  .rail { position: fixed; z-index: 51; inset: 4px 0 4px auto; display: block; width: 14px; opacity: 0; user-select: none; touch-action: none; transition: opacity 300ms var(--ease); }
+  .rail.on { opacity: 1; }
+  .rail i { position: absolute; right: 4px; top: 0; width: 5px; border-radius: 99px; background: rgb(252 252 252 / 0.5); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25); transition: width 150ms var(--ease), background-color 150ms var(--ease); }
+  .rail:is(:hover, .drag) i { width: 8px; background: rgb(252 252 252 / 0.9); }
+  /* The conditions scroll inside their own card when the window is low */
+  #gate::-webkit-scrollbar { width: 13px; }
+  #gate::-webkit-scrollbar-track { margin-block: 14px; }
+  #gate::-webkit-scrollbar-thumb { border: 4px solid transparent; border-radius: 99px; background: rgb(252 252 252 / 0.4) padding-box; }
+  #gate::-webkit-scrollbar-thumb:hover { background-color: rgb(252 252 252 / 0.8); }
+}
+@supports not selector(::-webkit-scrollbar) {
+  #gate { scrollbar-width: thin; scrollbar-color: #77777c transparent; }
+}
+
 /* Read before you download: a card in the middle of the screen, a sheet from the bottom edge on a phone */
 /* The page behind stays put, and the empty strip of its scroll bar gets as dark as the rest */
 html:has(#gate[open]) { overflow: hidden; scrollbar-gutter: stable; background: #060606; }
