@@ -97,7 +97,8 @@
     const LIMIT = 20, PARKED = 3;
     const input = $("#speed"), out = $("#speed-out"), say = $("#speed-say");
     const tiles = $$(".tile", scr), toast = $(".v-toast", scr), tap = $(".tap", scr);
-    let speed = 0, view = "home", status = "parked", parkTimer = 0, pos = 724, playing = true;
+    // rider: a passenger has confirmed. In the app that holds until the car is gone, and so it does here
+    let speed = 0, view = "home", status = "parked", parkTimer = 0, pos = 724, playing = true, rider = false;
     const LEN = 2900;
 
     const words = () => {
@@ -126,6 +127,7 @@
         if (status !== "parked" && !parkTimer) parkTimer = setTimeout(() => { parkTimer = 0; status = "parked"; draw(); }, 1300);
       } else {
         clearTimeout(parkTimer); parkTimer = 0;
+        if (rider && speed >= 5 && status === "parked") status = "passenger";
         if (speed >= LIMIT && status === "parked") { status = "driver"; view = "video"; }
       }
       draw();
@@ -178,8 +180,8 @@
       if (act === "back10") seek(-10);
       if (act === "fwd10") seek(10);
       if (act === "play") { playing = !playing; b.textContent = playing ? t("พักเสียง", "Pause", "一時停止", "暂停", "일시정지") : t("เล่นต่อ", "Play", "再生", "播放", "재생"); scr.classList.toggle("muted", !playing); }
-      if (act === "driver") status = "driver";
-      if (act === "passenger") status = "passenger";
+      if (act === "driver") { status = "driver"; rider = false; }
+      if (act === "passenger") { status = "passenger"; rider = true; }
       if (act === "web" || act === "apps") {
         $$("[data-act=web],[data-act=apps]", scr).forEach((x) => x.setAttribute("aria-pressed", x === b));
         const set = act === "apps"
@@ -266,7 +268,7 @@
   const demo = $(".demo");
   if (demo) {
     const line = $(".demo-line", demo), say = $(".demo-say", demo), keys = $$(".keys button");
-    const t10 = t("+10 วิ", "+10 s", "+10秒", "+10 秒", "+10초"), fit = t("พอดีจอ", "Fit", "フィット", "适应", "맞춤"), fill = t("เต็มจอ", "Fill", "全画面", "填满", "채우기"), skipped = t("ข้ามช่วงสปอนเซอร์แล้ว", "Sponsor segment skipped", "スポンサー区間をスキップしました", "已跳过赞助片段", "스폰서 구간을 건너뛰었어요");
+    const t10 = t("+10 วิ", "+10 s", "+10秒", "+10 秒", "+10초"), held = t("พัก", "Paused", "一時停止", "已暂停", "일시정지"), goes = t("เล่นต่อ", "Playing", "再生", "继续播放", "재생"), skipped = t("ข้ามช่วงสปอนเซอร์แล้ว", "Sponsor segment skipped", "スポンサー区間をスキップしました", "已跳过赞助片段", "스폰서 구간을 건너뛰었어요");
     const finger = document.createElement("span");
     finger.className = "finger"; finger.setAttribute("aria-hidden", "true");
     demo.append(finger);
@@ -293,9 +295,10 @@
         for (let i = 0; i <= 11; i++) { const k = i / 11; tell(clock(0.3 + 0.2 * k * k * (3 - 2 * k))); await wait(100); }
         await wait(250); finger.classList.remove("down"); await wait(1100);
       }],
-      [4000, async (wait) => {
-        await wait(400);
-        for (const [ar, name] of [[0, fit], [2, "21:9"], [1, fill]]) { demo.dataset.ar = ar; tell(name); await wait(1200); }
+      [4320, async (wait) => {
+        p(0.3); await wait(200); p(0.36, "play"); await wait(1000);
+        await tapTwice(wait); demo.classList.add("held"); tell(held); await wait(1100); hush();
+        await tapTwice(wait); demo.classList.remove("held"); tell(goes); p(0.42, "play"); await wait(900);
       }],
       [3750, async (wait) => {
         p(0.45); await wait(200); p(0.55, "play"); await wait(1000);
@@ -313,7 +316,7 @@
         }
       };
       hush(); at(50);
-      if (i !== 2) demo.dataset.ar = 1;
+      demo.classList.remove("held");
       // Only a gesture the visitor asked for is read out
       say.setAttribute("aria-live", asked ? "polite" : "off"); asked = false;
       keys.forEach((k, n) => { k.style.setProperty("--d", `${acts[i][0] + 300}ms`); k.setAttribute("aria-pressed", n === i); });
@@ -352,13 +355,16 @@ const atTop = () => document.documentElement.classList.toggle('top', scrollY < 1
 addEventListener('scroll', atTop, { passive: true });
 atTop();
 
-// Guides: mark the part being read in the list beside the text
+// Guides and the changelog: mark the part being read in the list beside the text
 {
-  const links = [...document.querySelectorAll('.toc a')], parts = links.map((a) => document.querySelector(a.hash));
+  const toc = document.querySelector('.toc'), links = [...document.querySelectorAll('.toc a')], parts = links.map((a) => document.querySelector(a.hash));
   const mark = () => {
     const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
     const now = end ? links.length - 1 : Math.max(0, parts.findLastIndex((x) => x.getBoundingClientRect().top < 160));
+    if (links[now].hasAttribute('aria-current')) return;
     links.forEach((a, i) => i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    // A long list of versions scrolls by itself: keep the marked one in the middle
+    toc.scrollTop = links[now].offsetTop - toc.clientHeight / 2;
   };
   if (links.length) { addEventListener('scroll', mark, { passive: true }); mark(); }
 }

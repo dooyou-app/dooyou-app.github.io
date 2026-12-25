@@ -34,16 +34,17 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="bar"><a class="logo" href="index.html"><img src="../logo/dooyou-wordmark-on-dark.svg" width="104" height="24" alt="DooYou"></a>
-<nav aria-label="主菜单"><a href="index.html">首页</a><a href="youtube-on-android-auto.html">指南</a><a href="support.html">支持</a></nav>
+<nav aria-label="主菜单"><a href="index.html">首页</a><a href="youtube-on-android-auto.html">指南</a><a href="changelog.html">更新</a><a href="support.html">支持</a></nav>
 <button class="lang-btn" popovertarget="lang" aria-label="语言：简体中文">简体中文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 <div id="lang" popover><a href="../privacy.html" lang="th" hreflang="th">ไทย</a><a href="../en/privacy.html" lang="en" hreflang="en">English</a><a href="../ja/privacy.html" lang="ja" hreflang="ja">日本語</a><a href="privacy.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简体中文</a><a href="../ko/privacy.html" lang="ko" hreflang="ko">한국어</a></div>
 <button class="menu-btn" popovertarget="menu" aria-label="打开菜单"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
-<div id="menu" popover><a href="index.html">首页</a><a href="youtube-on-android-auto.html">指南</a><a href="support.html">支持</a></div></header>
+<div id="menu" popover><a href="index.html">首页</a><a href="youtube-on-android-auto.html">指南</a><a href="changelog.html">更新</a><a href="support.html">支持</a></div></header>
 <main id="main"><article class="doc in"><h1><span class="ph">隐私政策</span><span class="ph">与使用条款</span></h1>
-  <p>最后更新：2026年12月25日</p>
+  <p>最后更新：2026年12月26日</p>
 
   <h2>1. 保存在手机上的数据</h2>
   <p>DooYou 直接在你的手机上运行，不需要账号。除第 3 条所述的视频 ID 外，不会把观看记录、快捷方式或均衡器设置发送到任何外部服务器。所有数据都保存在手机里，可以在设置页删除，或备份为 JSON 文件。</p>
+  <p>从本网站下载的应用可以播放手机里的音乐和视频，前提是你在 Android 的窗口中允许。应用只用这项权限列出文件，并在车机屏幕上播放。文件、文件名和封面都不会传出手机。</p>
 
   <h2>2. 定位权限</h2>
   <p>应用请求定位权限，只用于读取车速，以便在超过设定上限时自动隐藏画面（Driver Safety Mode）。车速和位置在手机上实时处理，不会被记录，也不会传出手机。</p>
@@ -53,9 +54,12 @@
   <p>应用会加载你没看完或加入队列的 YouTube 视频封面。封面按视频 ID 向 YouTube 的图片服务器（i.ytimg.com）请求，因此 YouTube 会看到手机的 IP 地址，以及请求的是哪个视频的封面。如果没看完的视频来自其他网站，应用会加载该网页指定的封面，因此该网站的图片服务器会看到手机的 IP 地址，以及请求的是哪张图片。加载过的封面保存在应用缓存中，最多 60 张。</p>
   <p>为了显示内置服务（如 YouTube、Viu、iQIYI）的标志，应用会在其快捷方式出现在屏幕上时，从各服务自己的网站加载图标，即使你还没有打开该服务。因此这些网站会看到手机的 IP 地址。AIS PLAY 和 Bilibili 的图标来自 Google Play，因此 Google 也会看到 IP 地址。图标保存在应用缓存中，大约每月检查一次更新。你自己添加的快捷方式不会加载图标。助手的服务商列表也以同样的方式显示 ChatGPT、Claude 和 Gemini 的标志。</p>
   <p>从本网站下载的应用会在打开时自动向 dooyou-app.github.io 查询最新版本号，每天最多一次；有新版本时，设置按钮上会出现红点。在“应用更新”中点按“检查”时也会查询。在新版本尚未安装期间，每次打开应用都会查询。因此，托管本网站的 GitHub 会看到手机的 IP 地址。更新文件来自同一地址，并且只在点按“更新”时下载。</p>
-  <p>只有在你填入自己的 API key 之后，应用里的助手才会工作。提问时，应用会从这部手机直接把数据发送给你选择的 AI 服务商（OpenAI、Anthropic、Google，或你自己填写地址的服务器），包括：对话中的消息、搜索结果和助手读取的网页文字、快捷方式的名称和地址、正在播放的视频的标题和地址、车机是否已连接和大致车速、日期和时间、应用语言，以及你让它记住的内容。该服务商会看到手机的 IP 地址，并按其自己的政策处理这些数据。我们没有服务器，看不到这些内容。助手用 Google 搜索网页，Google 没有结果时改用 DuckDuckGo。API key 加密保存在手机上。聊天和记忆只保存在这部手机上，不在应用的备份文件里，也不会进入 Android 的云备份。你可以随时在“设置 › 助手”中删除。</p>
+  <p>填入你自己的 API key 之后，应用里的助手才能回答问题。提问时，应用会从这部手机直接把数据发送给你选择的 AI 服务商（OpenAI、Anthropic、Google，或你自己填写地址的服务器），包括：对话中的消息、搜索结果和助手读取的网页文字、快捷方式的名称和地址、正在播放的视频的标题和地址、车机是否已连接和大致车速、日期和时间、应用语言，以及你让它记住的内容。该服务商会看到手机的 IP 地址，并按其自己的政策处理这些数据。我们没有服务器，看不到这些内容。助手用 Google 搜索网页，Google 没有结果时改用 DuckDuckGo。API key 加密保存在手机上。聊天和记忆只保存在这部手机上，不在应用的备份文件里，也不会进入 Android 的云备份。你可以随时在“设置 › 助手”中删除。</p>
   <p>你可以把照片发给助手，现场拍摄或从手机里选择都行。应用只能拿到你拍摄或选择的照片，看不到其他照片；拍照由手机自带的相机应用完成，所以应用不使用相机权限。发送之前，应用会把照片缩小并另存为新文件，其中不含相机写入的位置和时间。照片会随问题一起直接发送给你选择的 AI 服务商，在同一个聊天里继续提问时会再次发送。照片的副本只随聊天保存在这部手机上，删除聊天时一并删除。</p>
-  <p>当你按下助手的语音对话按钮时，应用会请求麦克风权限。你的语音由手机自带的语音识别服务（多数手机上是 Google 的服务）转成文字，该服务可能会按其自己的政策把声音发送到服务商的服务器。应用不录音，也不保存任何声音，只收到文字，并像打字输入一样把它作为问题发送。只有在对话页面打开并显示“正在听”时才会使用麦克风。回答由手机自带的文字转语音朗读。</p>
+  <p>当你按下助手的语音对话按钮时，应用会请求麦克风权限。你的语音由手机自带的语音识别服务（多数手机上是 Google 的服务）转成文字，该服务可能会按其自己的政策把声音发送到服务商的服务器。应用不录音，也不保存任何声音，只收到文字，并像打字输入一样把它作为问题发送。如果没有开启下一段所说的“Hi DooYou”唤醒，只有在对话页面打开并显示“正在听”时才会使用麦克风。回答由手机自带的文字转语音朗读。</p>
+  <p>用“Hi DooYou”唤醒默认关闭，需要你在“设置 › 播放”中自己开启。开启后，从你在车机屏幕上打开 DooYou 起，到手机与车断开为止，手机的麦克风会一直工作，车机显示地图时和手机锁屏时也一样。这段时间会一直显示一条通知，你可以在通知里直接关闭。应用只在这部手机上识别这句话，不录音，不保存，也不发送任何声音。听到这句话后对话开始，并按上一段所述使用手机的语音识别。</p>
+  <p>没有 API key 时，车机屏幕上的助手可以执行指令，例如打开网站、播放视频、搜索和导航。应用在这部手机上理解指令，不向 AI 服务商发送任何内容。你要找的视频或歌曲名称会在 YouTube 上搜索，地点名称会交给手机里的地图应用。这些指令不会保存在聊天记录里。</p>
+  <p>在设置中点按“报告问题”时，应用会打开你自己的邮件应用，并写好草稿，内容包括：DooYou、Android 和 Android Auto 的版本，手机型号，车机屏幕尺寸，安装来源，你授予的权限，以及应用上次崩溃时的系统信息。这份信息在此之前只保存在手机上。发送之前你可以查看每一行，也可以删掉任何一行。应用不会自己发送邮件。</p>
 
   <h2>4. 驾驶安全</h2>
   <p>驾驶员必须先在安全的地方完全停车，才能观看视频或操作屏幕，并始终遵守交通法规。</p>

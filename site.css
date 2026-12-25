@@ -320,11 +320,9 @@ h1 { font-size: clamp(36px, calc(var(--cabin) * 0.05), 140px); line-height: 1.2;
 /* Parked: controls, drawn like a page of the car's manual */
 .manual { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 64px; align-items: center; margin-top: 136px; padding: 0 var(--edge) 0 var(--bleed); }
 .demo { position: relative; aspect-ratio: 16 / 9; border-radius: 0 16px 16px 0; background: #000; overflow: hidden; color: #fff; }
-.demo-pic { position: absolute; inset: 0; transition: clip-path 420ms var(--ease-out); clip-path: inset(0); }
-.demo[data-ar="0"] .demo-pic { clip-path: inset(0 9%); }
-.demo[data-ar="2"] .demo-pic { clip-path: inset(12% 0); }
+.demo-pic { position: absolute; inset: 0; }
 .demo .scene { width: 100%; height: 100%; }
-.demo.live .scene g[data-s] { animation-play-state: running; }
+.demo.live:not(.held) .scene g[data-s] { animation-play-state: running; }
 .finger { position: absolute; z-index: 2; left: var(--fx, 50%); top: 56%; width: 9%; aspect-ratio: 1; margin: -4.5% 0 0 -4.5%; border-radius: 50%; background: rgb(255 255 255 / 0.35); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.7); opacity: 0; transform: scale(1.5); transition: opacity 180ms, transform 200ms var(--ease-out); pointer-events: none; }
 .finger.down { opacity: 1; transform: none; }
 .finger.drag { transition: opacity 180ms, transform 200ms var(--ease-out), left 1100ms var(--ease); }
@@ -491,6 +489,23 @@ article.book h1 { font-size: min(9vw, clamp(34px, 4.4vw, 54px)); line-height: 1.
 .more ul { margin-top: 14px; }
 .more li { padding: 4px 0; font-size: 18px; }
 
+/* Changelog: a guide page with the versions in the list on the left. Every change starts with its kind: new, changed or fixed */
+.log { --kind: 72px; }
+.log:lang(en) { --kind: 96px; }
+/* The list grows with every version, so it scrolls by itself once it is taller than the window */
+.log .toc { max-height: calc(100dvh - 120px); overflow-y: auto; scrollbar-width: none; }
+.log .toc b { display: block; padding: 0 0 6px 20px; color: #fff; font-size: 15px; font-weight: 600; }
+.log .toc a + b { margin-top: 22px; }
+.log .toc a { padding-block: 6px; }
+.log section { margin-top: 72px; scroll-margin-top: 16px; }
+.log section h2 { padding-top: 0; }
+.log section .date { margin-top: 0; }
+.log section .date b { font-size: 17px; }
+.log ul { margin-top: 16px; border-bottom: 1px solid var(--line); }
+.log li { display: grid; grid-template-columns: var(--kind) minmax(0, 1fr); padding: 12px 0; border-top: 1px solid var(--line); color: var(--read); }
+.log li b { color: #fff; font-size: inherit; line-height: inherit; }
+.log .note { padding-left: var(--kind); color: #fff; }
+
 .menu-btn { display: none; }
 #menu { position: fixed; inset: 60px 0 auto 0; width: 100%; margin: 0; padding: 4px 24px 20px; border: 0; background: var(--night); color: #fff; }
 #menu a { display: block; padding: 14px 0; font-size: 19px; text-decoration: none; border-top: 1px solid rgb(255 255 255 / 0.14); }
@@ -572,6 +587,9 @@ article.book h1 { font-size: min(9vw, clamp(34px, 4.4vw, 54px)); line-height: 1.
   .book .lead { font-size: 19px; }
   .book th, .book td { padding: 12px 12px 12px 0; }
   .book thead th { font-size: 16px; }
+  .log { --kind: 60px; }
+  .log:lang(en) { --kind: 84px; }
+  .log section { margin-top: 56px; }
 }
 @media (max-width: 430px) {
   /* Fifteen bars leave no room for numbers above each one */
