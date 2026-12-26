@@ -1,1 +1,0 @@
-var e=`DooYou 업데이트 내역: 모든 버전`,t=`DooYou 버전마다 추가, 개선, 수정된 내용을 출시일과 함께 최신 버전부터 정리했어요.`,n={versions:`버전`,heading:`DooYou 업데이트 내역`,lead:`최신 버전이 맨 위에 있어요. 이미 앱을 쓰고 있다면 설정 › 앱 업데이트에서 업데이트하세요.`,install:`{version} 설치`,kinds:{new:`추가`,changed:`개선`,fixed:`수정`}};export{n as default,t as description,e as title};

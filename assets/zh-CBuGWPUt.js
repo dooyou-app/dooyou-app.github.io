@@ -1,1 +1,0 @@
-var e=`DooYou 更新内容：全部版本`,t=`DooYou 每个版本新增、改进和修复了什么，附发布日期，最新版本排在最前面。`,n={versions:`版本`,heading:`DooYou 更新内容`,lead:`最新版本排在最前面。已经安装的话，可以在“设置”›“应用更新”里更新。`,install:`安装 {version}`,kinds:{new:`新增`,changed:`改进`,fixed:`修复`}};export{n as default,t as description,e as title};

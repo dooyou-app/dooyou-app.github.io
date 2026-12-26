@@ -1,1 +1,0 @@
-import{t}from"./page-c0un21wf.js";import{t as e}from"./jsx-runtime-DUweLbbH.js";var n=e(),r=()=>n.jsx(t,{name:`live-tv`});export{r as component};
