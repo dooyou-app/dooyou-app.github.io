@@ -1,0 +1,1 @@
+var e=`支持 DooYou 开发者`,t=`DooYou 所有功能免费。喜欢的话，可以用 PromptPay 或银行卡支持开发者。`,n={heading:`支持开发者`,lead:`DooYou 所有功能免费。想帮它继续做下去，就选个金额，用 PromptPay（泰国银行应用）或银行卡支付。`,free:`完全自愿，不会解锁任何额外功能。`,gifts:[[`一杯冰咖啡`,`路边店的大杯，熬夜找 bug 时喝`],[`服务区的一顿饭`,`两个菜加个煎蛋，够写一个新功能`],[`洗一次车`,`让测试用的车干净一天`],[`试车的油费`,`发布新版本前，先在真车上试一遍`]],pay:`支付 ฿{amount}`};export{n as default,t as description,e as title};

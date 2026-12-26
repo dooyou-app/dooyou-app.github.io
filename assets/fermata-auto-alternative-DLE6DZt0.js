@@ -1,0 +1,1 @@
+import{t}from"./page-c0un21wf.js";import{t as e}from"./jsx-runtime-DUweLbbH.js";var n=e(),r=()=>n.jsx(t,{name:`fermata-auto-alternative`});export{r as component};

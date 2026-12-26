@@ -1,0 +1,1 @@
+var e=`DooYouの更新情報：すべてのバージョン`,t=`DooYouの各バージョンで追加、改善、修正した内容を、公開日とともに新しい順にまとめています。`,n={versions:`バージョン`,heading:`DooYouの更新情報`,lead:`新しいバージョンから順に並んでいます。アプリをお使いの方は、「設定」›「アプリの更新」から更新できます。`,install:`{version}をインストール`,kinds:{new:`新機能`,changed:`改善`,fixed:`修正`}};export{n as default,t as description,e as title};
