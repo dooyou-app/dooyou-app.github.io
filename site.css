@@ -613,3 +613,24 @@ article.book h1 { font-size: min(9vw, clamp(34px, 4.4vw, 54px)); line-height: 1.
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Optional phone setup in the launcher guide. The phone paths stay collapsed until a reader chooses a model. */
+.book #advanced { overflow-wrap: anywhere; }
+.book #advanced .access { margin: 20px 0 28px; padding: 16px 20px; background: var(--night-2); border-radius: 14px; color: var(--ink); }
+.book #advanced .paths { margin-top: 14px; border-block: 1px solid var(--line); }
+.book #advanced details + details { border-top: 1px solid var(--line); }
+.book #advanced summary { display: flex; align-items: center; gap: 16px; min-height: 48px; padding: 10px 4px 10px 0; font-weight: 600; list-style: none; cursor: pointer; }
+.book #advanced summary::-webkit-details-marker { display: none; }
+.book #advanced summary::after { content: ""; width: 9px; height: 9px; flex: none; margin-left: auto; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.book #advanced details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.book #advanced details p { margin-top: 0; padding-bottom: 14px; }
+.book #advanced .refs { margin-top: 8px; font-size: 15px; }
+.book #advanced .refs a { display: inline-block; padding-block: 8px; }
+.book #advanced .say strong { color: var(--ink); font-weight: 600; }
+.book #advanced h3 { margin-top: 24px; }
+.book #advanced .help { margin-top: 16px; border-block: 1px solid var(--line); }
+@media (max-width: 430px) {
+  .book #advanced ol li { padding-left: 40px; }
+  .book #advanced ol li::before { width: 28px; height: 28px; }
+  .book #advanced .access { padding: 14px 16px; }
+}

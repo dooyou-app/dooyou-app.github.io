@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Android Autoにアプリが表示されないときの対処法5つ｜DooYou</title>
-<meta name="description" content="アプリを入れたのに、Android Autoの画面にアイコンが出ない。ランチャーの設定、再インストール、提供元不明のアプリ、ADBまで、5つの対処法を順に説明します。root化は不要。">
+<title>Android Autoにアプリが表示されないときの確認方法｜DooYou</title>
+<meta name="description" content="Android Auto に DooYou が表示されないときは、ランチャーの一覧とインストール元を確認してください。アイコンが出ない場合の報告方法も案内します。">
 <meta name="theme-color" content="#111113">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="DooYou">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://dooyou-app.github.io/ja/app-not-showing.html">
-<meta property="og:title" content="Android Autoにアプリが表示されないときの対処法5つ｜DooYou">
-<meta property="og:description" content="アプリを入れたのに、Android Autoの画面にアイコンが出ない。ランチャーの設定、再インストール、提供元不明のアプリ、ADBまで、5つの対処法を順に説明します。root化は不要。">
+<meta property="og:title" content="Android Autoにアプリが表示されないときの確認方法｜DooYou">
+<meta property="og:description" content="Android Auto に DooYou が表示されないときは、ランチャーの一覧とインストール元を確認してください。アイコンが出ない場合の報告方法も案内します。">
 <meta property="og:image" content="https://dooyou-app.github.io/img/share-ja.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../site.css">
 <script src="../slide.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Android Autoにアプリが表示されないとき","description":"アプリを入れたのに、Android Autoの画面にアイコンが出ない。ランチャーの設定、再インストール、提供元不明のアプリ、ADBまで、5つの対処法を順に説明します。root化は不要。","url":"https://dooyou-app.github.io/ja/app-not-showing.html","image":"https://dooyou-app.github.io/img/share-ja.png","inLanguage":"ja","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"DooYou","url":"https://dooyou-app.github.io/","logo":"https://dooyou-app.github.io/logo/dooyou-icon-512.png"},"publisher":{"@type":"Organization","name":"DooYou","url":"https://dooyou-app.github.io/","logo":"https://dooyou-app.github.io/logo/dooyou-icon-512.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://dooyou-app.github.io/ja/"},{"@type":"ListItem","position":2,"name":"Android Autoにアプリが表示されないとき","item":"https://dooyou-app.github.io/ja/app-not-showing.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Android Autoにアプリが表示されないとき","description":"Android Auto に DooYou が表示されないときは、ランチャーの一覧とインストール元を確認してください。アイコンが出ない場合の報告方法も案内します。","url":"https://dooyou-app.github.io/ja/app-not-showing.html","image":"https://dooyou-app.github.io/img/share-ja.png","inLanguage":"ja","datePublished":"2026-12-24","dateModified":"2026-12-26","author":{"@type":"Organization","name":"DooYou","url":"https://dooyou-app.github.io/","logo":"https://dooyou-app.github.io/logo/dooyou-icon-512.png"},"publisher":{"@type":"Organization","name":"DooYou","url":"https://dooyou-app.github.io/","logo":"https://dooyou-app.github.io/logo/dooyou-icon-512.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://dooyou-app.github.io/ja/"},{"@type":"ListItem","position":2,"name":"Android Autoにアプリが表示されないとき","item":"https://dooyou-app.github.io/ja/app-not-showing.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -40,17 +40,42 @@
 <div id="lang" popover><a href="../app-not-showing.html" lang="th" hreflang="th">ไทย</a><a href="../en/app-not-showing.html" lang="en" hreflang="en">English</a><a href="app-not-showing.html" lang="ja" hreflang="ja" aria-current="true">日本語</a><a href="../zh/app-not-showing.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../ko/app-not-showing.html" lang="ko" hreflang="ko">한국어</a></div>
 <button class="menu-btn" popovertarget="menu" aria-label="メニューを開く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
 <div id="menu" popover><a href="index.html">ホーム</a><a href="youtube-on-android-auto.html" aria-current="true">ガイド</a><a href="changelog.html">更新情報</a><a href="support.html">応援</a></div></header>
-<main id="main"><article class="book in"><nav class="toc" aria-label="このページの内容"><a href="#steps">5つの対処法</a><a href="#why">表示されない理由</a><a href="#faq">よくある質問</a></nav>
+<main id="main"><article class="book in"><nav class="toc" aria-label="このページの内容"><a href="#steps">追加アプリなしで確認</a><a href="#why">表示されない理由</a><a href="#faq">よくある質問</a><a href="#advanced">上級者向けの設定</a></nav>
 <div><h1>Android Autoにアプリが表示されないとき</h1>
-<p class="lead">簡単なものから順に、停車中にお試しください。1つ試すたびに、スマホと車の接続をいったん切り、つなぎ直します。</p>
-<p class="date">2026年12月24日時点の情報</p>
-<section id="steps"><h2>5つの対処法</h2>
-<ol><li><b>アプリが非表示になっていないか確認する</b><span class="say">スマホでAndroid Autoの設定を開き、「ランチャーをカスタマイズ」でDooYouにチェックを入れます</span></li><li><b>アプリの中から再インストールする</b><span class="say">DooYouを開いて左上のボタンをタップし、「車との接続」を見ます。「インストール元」が「問題なし」でなければ、「再インストール」を押します。データは消えません</span></li><li><b>Android Autoで提供元不明のアプリを許可する</b><span class="say">スマホの設定 › アプリ › Android Auto › アプリ内のその他の設定を開き、「バージョンと権限情報」を10回タップします。次に、右上のメニュー › デベロッパー向けの設定で、提供元不明のアプリ（Unknown sources）をオンにします。名称はバージョンによって違います（出典：<a href="https://www.androidauthority.com/sideload-apps-on-android-auto-3681820/">Android Authority</a>）</span></li><li><b>パソコンからインストールする</b><span class="say">ここまでで解決しないときの方法です。USBデバッグをオンにし、ADBの入ったパソコンにスマホをつないで、<code>adb install -i com.android.vending -r DooYou-auto.apk</code> を実行します。ファイル名はダウンロードしたものに変えてください。このコマンドは、アプリの「車との接続」からコピーできます</span></li><li><b>再起動してつなぎ直す</b><span class="say">Android Autoアプリを更新し、スマホを再起動してから、もう一度車につなぎます</span></li></ol></section>
+<p class="lead">安全な場所に駐車してから、スマホの Android Auto の設定で「ランチャーのカスタマイズ」を開き、一覧に DooYou があるか確認します。</p>
+<p class="date">2026年12月26日時点の情報</p>
+<section id="steps"><h2>追加アプリなしで確認</h2>
+<ol><li><b>一覧に DooYou がある</b><span class="say">DooYou にチェックを入れ、スマホと車の接続をいったん切ってつなぎ直します。すでにチェックが入っている場合も一度つなぎ直してください。</span></li><li><b>一覧に DooYou がない</b><span class="say">DooYou の「設定」›「車との接続」で「インストール元」を確認します。「再インストール」が表示され、まだ試していない場合は一度だけタップします。完了したら DooYou を開き直し、「もう一度確認」をタップしてランチャーの一覧に戻ります。</span></li><li><b>それでも車に表示されない</b><span class="say">DooYou の「設定」›「問題を報告」を開きます。ランチャーの一覧に DooYou があるかどうかと、下記の情報をお知らせください。</span></li></ol>
+<p><a href="#advanced">Android 11 以降で Shizuku を使う場合の手順</a></p></section>
 <section id="why"><h2>表示されない理由</h2>
-<p>Android Autoは、アプリがスマホにあるかどうかだけでなく、どこからインストールされたかも確認します。Google Playから入れたと記録されていないと表示されない種類のアプリもあり、提供元不明のアプリを許可するだけでは変わりません（出典：<a href="https://github.com/GitMag/UnknownAuto">UnknownAuto</a>）。</p>
-<p>そのため、APKファイルから入れたアプリには4番目の方法が最も直接的です。このコマンドはインストール元も設定します。スマホによっては受け付けないことがあります。</p></section>
+<p><a href="https://developer.android.com/training/cars/testing?hl=ja">Google</a> によると、DooYou のように Android for Cars App Library を使うアプリは、Google Play などの信頼できる提供元からインストールする必要があります。Android Auto の開発者向け設定で提供元不明のアプリを許可しても、この種類のアプリには適用されません。</p>
+<p>スマホに APK をインストールできても、Android Auto の一覧には出ない場合があります。「インストール元」の「問題なし」は DooYou 側の確認結果です。表示できるかどうかはランチャーの一覧で確認してください。</p></section>
 <section id="faq"><h2>よくある質問</h2>
-<dl><div><dt>前は出ていたのに、更新したら消えました</dt><dd>アプリ内で更新すると、インストール元が変わります。以前に4番目の方法を使った場合は、新しいファイルでもう一度実行してください</dd></div><div><dt>DooYou以外のアプリにも使えますか</dt><dd>1、3、5番目の方法は、Android Autoに対応したアプリならどれにも使えます</dd></div><div><dt>root化は必要ですか</dt><dd>どの方法もroot化は不要です</dd></div><div><dt>全部試しても出ません</dt><dd>スマホと車の機種、AndroidとAndroid Autoのバージョン、「車との接続」のスクリーンショットを添えて、<a href="mailto:support.dooyou@gmail.com">support.dooyou@gmail.com</a> までご連絡ください</dd></div></dl></section>
+<dl><div><dt>Shizuku は必要ですか</dt><dd>ランチャーの確認に追加アプリは不要です。Shizuku のインストールやペアリングだけで DooYou が一覧に追加されることはありません。</dd></div><div><dt>更新後にアイコンが消えました</dt><dd>スマホで DooYou を開き、ランチャーの一覧をもう一度確認します。表示されない場合は、更新後に消えたことを報告に書き添えてください。</dd></div><div><dt>何を送ればいいですか</dt><dd>メールの下書きから、スマホの機種、アプリと OS のバージョン、インストール元がわかる DooYou、Phone、Android、Android Auto、Installed by の各行だけを <a href="mailto:support.dooyou@gmail.com">support.dooyou@gmail.com</a> にお送りください。個人情報や Last crash の部分は送信前に削除してください。</dd></div></dl></section>
+<section id="advanced"><h2>Shizuku でランチャーを確認する</h2>
+<p>通常の確認で DooYou が見つからないときに使える任意の機能です。Android Auto での DooYou の状態だけを読み取ります。再インストールやアイコンの追加は行いません。</p>
+<p><b>公開版の DooYou 1.0.12 には「Launcher を確認」ボタンがありません。このバージョンでは以下の設定を省き、「設定」›「問題を報告」に進んでください。</b></p>
+<p>過去 3 分間に DooYou が拒否された記録を確認します。記録がなくても許可されたとは限りません。ランチャーの一覧で確認してください。</p>
+<p>Android 11 以降で利用できる任意の手順です。駐車してから、Android Auto に使うスマホを自宅などの信頼できる Wi-Fi に接続します。パソコンは不要です。</p>
+<p class="access">Shizuku で許可したアプリは、通常のアプリより強い ADB 権限を利用できます。毎回、許可する内容を確認してください。スマホの保護機能で操作が止まった場合は、保護機能を解除せず中止してください。</p>
+<ol>
+<li><b>Google Play から Shizuku を入れる</b><span class="say">DooYou の「設定」›「車との接続」›「Shizuku」で「インストール」をタップするか、<a href="https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api">Google Play の Shizuku</a> を開きます。デベロッパーが Xingchen &amp; Rikka であることを確認してインストールし、Shizuku を開いてペアリング用の通知を許可します。DooYou は当サイトの APK を使います。</span></li>
+<li><b>開発者向けオプションを表示する</b><span class="say">スマホの設定を開き、下の機種名をタップして手順を確認してください。すでに開発者向けオプションがある場合は次へ進みます。</span>
+<div class="paths">
+<details><summary>Redmi / Xiaomi</summary><p>「デバイス情報」または「端末情報」で OS または MIUI のバージョンを 7 回タップします。機種によっては「詳細情報と仕様」の中にあります。設定に戻り、「追加設定」を開きます。</p></details>
+<details><summary>Samsung Galaxy</summary><p>「端末情報」›「ソフトウェア情報」で「ビルド番号」を 7 回タップします。</p></details>
+<details><summary>Google Pixel</summary><p>「デバイス情報」で「ビルド番号」を 7 回タップし、設定に戻って「システム」を開きます。</p></details>
+</div><p class="refs">設定の場所 · <a href="https://developer.android.com/studio/debug/dev-options?hl=ja">Android</a> · <a href="https://www.mi.com/global/support/faq/details/KA-168765/">Xiaomi</a></p></li>
+<li><b>ワイヤレス デバッグをオンにする</b><span class="say">スマホの設定で「開発者向けオプション」を検索します。「ワイヤレス デバッグ」をオンにしてから項目名をタップします。信頼できるネットワークだけを許可してください。</span></li>
+<li><b>初回にペアリングする</b><span class="say">Shizuku で「ペアリング」をタップし、設定の「ワイヤレス デバッグ」に戻ります。「ペア設定コードによるデバイスのペア設定」を選び、コードを表示したまま通知欄を開きます。Shizuku の通知で「ペアリングコードを入力」をタップし、このスマホに表示された 6 桁のコードを入力します。<strong>ペア設定コードやロック解除の PIN は、サポート担当者を含め誰にも教えないでください。</strong></span>
+<details class="help"><summary>コードの入力欄が出ない場合</summary><p>Shizuku の通知が許可されているか、Wi-Fi に接続中かを確認します。期限が切れたらペア設定画面を開き直して、新しいコードを使います。詳しくは <a href="https://shizuku.rikka.app/guide/setup/">Shizuku の公式ガイド</a> をご覧ください。</p></details></li>
+<li><b>サービスを開始する</b><span class="say">ペアリングに成功したら Shizuku に戻り、ワイヤレス デバッグの欄で「開始」をタップします。「Shizuku は実行中」と表示されるまで待ちます。スマホの再起動後は状態を確認し、停止していたら再度開始します。通常、ペアリングは初回だけです。</span></li>
+<li><b>DooYou に許可を与える</b><span class="say">DooYou の「設定」›「車との接続」›「Shizuku」に戻ります。「開く」と表示されたらタップし、先に Shizuku でサービスを開始します。「許可」が表示されたらタップし、要求内容を確認して DooYou だけを許可します。</span></li>
+<li><b>先にランチャーを開く</b><span class="say">スマホの Android Auto 設定で「ランチャーのカスタマイズ」を開き、DooYou に戻って Shizuku の欄で「<strong>Launcher を確認</strong>」をタップします。一覧に DooYou があればチェックを入れ、車につなぎ直します。拒否された場合、一覧にない場合、確認ボタンが出ない場合は再インストールを繰り返さず、<a href="#faq">上の手順で問題を報告してください</a>。</span></li>
+</ol>
+<h3>使い終わったら</h3>
+<p>Shizuku で許可済みアプリの一覧を開き、DooYou の許可を取り消します。ほかのアプリで使っていなければ「Shizukuを停止する」を選び、ワイヤレス デバッグもオフにしてください。</p>
+</section>
 <section class="more"><h2>あわせて読む</h2><ul><li><a href="youtube-on-android-auto.html">Android AutoでYouTubeを見る方法</a></li></ul><div class="cta"><a class="btn solid" href="index.html#download">APKをダウンロード</a></div></section></div></article></main>
 <footer class="in"><span>DooYouはGoogle、Android Auto、自動車メーカー、ここに挙げたサービスとは関係ありません</span><span class="foot-links"><a href="mailto:support.dooyou@gmail.com">support.dooyou@gmail.com</a><a href="privacy.html">プライバシーと利用規約</a></span></footer>
 <script src="../site.js" defer></script>
