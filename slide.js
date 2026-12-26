@@ -6,7 +6,7 @@ addEventListener("pagereveal", (e) => {
   // Places from left to right: home, the guides, changelog, support, privacy
   const place = (url) => {
     const name = url.match(/\/([\w-]+)(\.html)?([?#].*)?$/)?.[1];
-    return ["youtube-on-android-auto", "app-not-showing", "live-tv", "fermata-auto-alternative", "changelog", "support", "privacy"].indexOf(name);
+    return ["youtube-on-android-auto", "app-not-showing", "install-play", "live-tv", "fermata-auto-alternative", "changelog", "support", "privacy"].indexOf(name);
   };
   const step = place(location.href) - place(from);
   if (step) e.viewTransition.types.add(step > 0 ? "forward" : "back");

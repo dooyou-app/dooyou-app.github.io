@@ -7,6 +7,20 @@
   
   $$("#menu a").forEach((a) => a.addEventListener("click", () => $("#menu").hidePopover()));
 
+  const installError = $("#install-error");
+  if (installError) {
+    const error = new URLSearchParams(location.search).get("error");
+    const words = {
+      badCheck: t("การตรวจไม่ผ่าน ลองใหม่อีกครั้ง", "The check did not pass. Please try again", "確認できませんでした。もう一度お試しください", "检查未通过，请再试一次", "확인하지 못했어요. 다시 시도하세요"),
+      tooMany: t("กดบ่อยเกินไป รอสักครู่แล้วลองใหม่", "Too many tries. Wait a moment and try again", "操作が多すぎます。少し待ってからもう一度お試しください", "尝试次数过多，请稍后再试", "시도가 너무 많아요. 잠시 뒤 다시 시도하세요"),
+      wait: t("ลิงก์ติดตั้งยังไม่พร้อม ลองใหม่ภายหลัง", "The install link is not ready yet. Please try again later", "インストール用リンクはまだ用意できていません。後でもう一度お試しください", "安装链接还没准备好，请稍后再试", "설치 링크가 아직 준비되지 않았어요. 나중에 다시 시도하세요"),
+    };
+    if (words[error]) {
+      installError.hidden = false;
+      installError.textContent = words[error];
+    }
+  }
+
   /* ── Read before you download: every download link opens the conditions, and the file comes from the button in
         there once the box is ticked. The button takes its address from the link that was pressed, so a new version
         only changes the links. Without this script the links download at once. ── */
