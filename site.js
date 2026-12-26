@@ -7,35 +7,28 @@
   
   $$("#menu a").forEach((a) => a.addEventListener("click", () => $("#menu").hidePopover()));
 
-  /* ── Read before you download: every download link opens the conditions, and the file comes from the button in
-        there once the box is ticked. The button takes its address from the link that was pressed, so a new version
-        only changes the links. Without this script the links download at once. ── */
+  /* ── Install from Google Play: the links open a form for the Gmail address, which goes to dooyou.xtangmo.com. Without this
+        script they lead there at once. Cloudflare's check is only loaded when somebody opens the form. ── */
   const gate = $("#gate");
   if (gate) {
-    const box = $(".tick input", gate), tick = $(".tick", gate), get = $(".get", gate), again = $(".again", gate);
-    const started = (yes) => { $(".read", gate).hidden = yes; $(".done", gate).hidden = !yes; };
-    const paint = () => { get.setAttribute("aria-disabled", !box.checked); tick.classList.remove("miss"); };
-    $$(".cta a[download]").forEach((a) => a.addEventListener("click", (e) => {
-      e.preventDefault();
-      get.href = again.href = a.href;
-      box.checked = false; paint(); started(false);
+    const open = () => {
+      if (!$("script[data-check]")) {
+        const check = document.createElement("script");
+        check.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+        check.dataset.check = "";
+        document.head.append(check);
+      }
       gate.showModal(); gate.scrollTop = 0;
-    }));
+    };
+    $$("a[data-play]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(); }));
     // The guides link here with #download
     if (location.hash === "#download") {
       history.replaceState(null, "", location.pathname);
-      $(".cta a[download]").click();
+      open();
     }
-    box.addEventListener("change", paint);
-    get.addEventListener("click", (e) => {
-      if (box.checked) { started(true); $(".done h2", gate).focus(); return; }
-      e.preventDefault();
-      paint(); void tick.offsetWidth; // starts the nudge again
-      tick.classList.add("miss"); box.focus();
-    });
     // A press beside the card lands on the dialog itself
     gate.addEventListener("click", (e) => { if (e.target === gate) gate.close(); });
-    [$(".gate-x", gate), $(".how", gate)].forEach((el) => el.addEventListener("click", () => gate.close()));
+    $(".gate-x", gate).addEventListener("click", () => gate.close());
   }
 
   /** Runs `story(wait)` over and over while `el` is on screen, and marks it .live meanwhile. stop() ends it for good. */

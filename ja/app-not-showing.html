@@ -45,11 +45,11 @@
 <p class="lead">安全な場所に駐車してから、スマホの Android Auto の設定で「ランチャーのカスタマイズ」を開き、一覧に DooYou があるか確認します。</p>
 <p class="date">2026年12月26日時点の情報</p>
 <section id="steps"><h2>追加アプリなしで確認</h2>
-<ol><li><b>一覧に DooYou がある</b><span class="say">DooYou にチェックを入れ、スマホと車の接続をいったん切ってつなぎ直します。すでにチェックが入っている場合も一度つなぎ直してください。</span></li><li><b>一覧に DooYou がない</b><span class="say">車の画面に出すなら、<a href="https://dooyou.xtangmo.com/play?lang=ja">Google Play から入れる手順</a>で入れます。まだ APK を使っている場合は「設定」›「車との接続」で「インストール元」を確認し、再インストールを繰り返さないでください。</span></li><li><b>それでも車に表示されない</b><span class="say">DooYou の「設定」›「問題を報告」を開きます。ランチャーの一覧に DooYou があるかどうかと、下記の情報をお知らせください。</span></li></ol>
+<ol><li><b>一覧に DooYou がある</b><span class="say">DooYou にチェックを入れ、スマホと車の接続をいったん切ってつなぎ直します。すでにチェックが入っている場合も一度つなぎ直してください。</span></li><li><b>一覧に DooYou がない</b><span class="say">車の画面に出すなら、<a href="https://dooyou.xtangmo.com/play?lang=ja">Google Play から入れる手順</a>で入れます。以前ファイルから入れた場合は、先にデータをバックアップし、古いアプリをアンインストールしてください。</span></li><li><b>それでも車に表示されない</b><span class="say">DooYou の「設定」›「問題を報告」を開きます。ランチャーの一覧に DooYou があるかどうかと、下記の情報をお知らせください。</span></li></ol>
 <p><a href="#advanced">Android 11 以降で Shizuku を使う場合の手順</a></p></section>
 <section id="why"><h2>表示されない理由</h2>
 <p><a href="https://developer.android.com/training/cars/testing?hl=ja">Google</a> によると、DooYou のように Android for Cars App Library を使うアプリは、Google Play などの信頼できる提供元からインストールする必要があります。Android Auto の開発者向け設定で提供元不明のアプリを許可しても、この種類のアプリには適用されません。</p>
-<p>スマホに APK をインストールできても、Android Auto の一覧には出ない場合があります。「インストール元」の「問題なし」は DooYou 側の確認結果です。表示できるかどうかはランチャーの一覧で確認してください。</p></section>
+<p>ファイルから入れたアプリはスマホでは使えますが、Android Auto の一覧には出ない場合があります。「インストール元」の「問題なし」は DooYou 側の確認結果です。表示できるかどうかはランチャーの一覧で確認してください。</p></section>
 <section id="faq"><h2>よくある質問</h2>
 <dl><div><dt>Shizuku は必要ですか</dt><dd>ランチャーの確認に追加アプリは不要です。Shizuku のインストールやペアリングだけで DooYou が一覧に追加されることはありません。</dd></div><div><dt>更新後にアイコンが消えました</dt><dd>スマホで DooYou を開き、ランチャーの一覧をもう一度確認します。表示されない場合は、更新後に消えたことを報告に書き添えてください。</dd></div><div><dt>何を送ればいいですか</dt><dd>メールの下書きから、スマホの機種、アプリと OS のバージョン、インストール元がわかる DooYou、Phone、Android、Android Auto、Installed by の各行だけを <a href="mailto:support.dooyou@gmail.com">support.dooyou@gmail.com</a> にお送りください。個人情報や Last crash の部分は送信前に削除してください。</dd></div></dl></section>
 <section id="advanced"><h2>Shizuku でランチャーを確認する</h2>
@@ -59,7 +59,7 @@
 <p>Android 11 以降で利用できる任意の手順です。駐車してから、Android Auto に使うスマホを自宅などの信頼できる Wi-Fi に接続します。パソコンは不要です。</p>
 <p class="access">Shizuku で許可したアプリは、通常のアプリより強い ADB 権限を利用できます。毎回、許可する内容を確認してください。スマホの保護機能で操作が止まった場合は、保護機能を解除せず中止してください。</p>
 <ol>
-<li><b>Google Play から Shizuku を入れる</b><span class="say">DooYou の「設定」›「車との接続」›「Shizuku」で「インストール」をタップするか、<a href="https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api">Google Play の Shizuku</a> を開きます。デベロッパーが Xingchen &amp; Rikka であることを確認してインストールし、Shizuku を開いてペアリング用の通知を許可します。DooYou は当サイトの APK を使います。</span></li>
+<li><b>Google Play から Shizuku を入れる</b><span class="say">DooYou の「設定」›「車との接続」›「Shizuku」で「インストール」をタップするか、<a href="https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api">Google Play の Shizuku</a> を開きます。デベロッパーが Xingchen &amp; Rikka であることを確認してインストールし、Shizuku を開いてペアリング用の通知を許可します。</span></li>
 <li><b>開発者向けオプションを表示する</b><span class="say">スマホの設定を開き、下の機種名をタップして手順を確認してください。すでに開発者向けオプションがある場合は次へ進みます。</span>
 <div class="paths">
 <details><summary>Redmi / Xiaomi</summary><p>「デバイス情報」または「端末情報」で OS または MIUI のバージョンを 7 回タップします。機種によっては「詳細情報と仕様」の中にあります。設定に戻り、「追加設定」を開きます。</p></details>
@@ -76,7 +76,7 @@
 <h3>使い終わったら</h3>
 <p>Shizuku で許可済みアプリの一覧を開き、DooYou の許可を取り消します。ほかのアプリで使っていなければ「Shizukuを停止する」を選び、ワイヤレス デバッグもオフにしてください。</p>
 </section>
-<section class="more"><h2>あわせて読む</h2><ul><li><a href="https://dooyou.xtangmo.com/play?lang=ja">車の画面に出すためGoogle Playから入れる</a></li><li><a href="youtube-on-android-auto.html">Android AutoでYouTubeを見る方法</a></li></ul><div class="cta"><a class="btn solid" href="index.html#download">APKをダウンロード</a></div></section></div></article></main>
+<section class="more"><h2>あわせて読む</h2><ul><li><a href="https://dooyou.xtangmo.com/play?lang=ja">車の画面に出すためGoogle Playから入れる</a></li><li><a href="youtube-on-android-auto.html">Android AutoでYouTubeを見る方法</a></li></ul><div class="cta"><a class="btn solid" href="index.html#download">Google Playからインストール</a></div></section></div></article></main>
 <footer class="in"><span>DooYouはGoogle、Android Auto、自動車メーカー、ここに挙げたサービスとは関係ありません</span><span class="foot-links"><a href="mailto:support.dooyou@gmail.com">support.dooyou@gmail.com</a><a href="privacy.html">プライバシーと利用規約</a></span></footer>
 <script src="../site.js" defer></script>
 </body>
